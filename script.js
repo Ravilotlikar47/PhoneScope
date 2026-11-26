@@ -132,7 +132,6 @@ const badgeMessages=[
 "Capture • Record • Share",
 "Tested on Popular Microscopes",
 "No Mobile App Required",
-"Trusted by 85+ Professionals",
 "WhatsApp Support Available"
 ];
 

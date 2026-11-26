@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Microscope | PhoneScope</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .microscope-search {
+            max-width: 600px;
+            margin: 30px auto 40px;
+            position: relative;
+        }
+
+        .microscope-search input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 16px 20px 16px 52px;
+            border: 1px solid #d8e0e8;
+            border-radius: 14px;
+            font-family: Poppins, sans-serif;
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .microscope-search input:focus {
+            border-color: #1677a8;
+            box-shadow: 0 0 0 3px rgba(22,119,168,0.12);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            pointer-events: none;
+        }
+
+        .search-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #557080;
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+
+        .microscope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            max-width: 1150px;
+            margin: auto;
+            padding: 10px 20px 50px;
+        }
+
+        .microscope-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 26px 20px;
+            text-align: center;
+            box-shadow: 0 5px 22px rgba(0,0,0,0.07);
+            border: 1px solid #edf0f3;
+        }
+
+        .microscope-card h2 {
+            font-size: 19px;
+            margin: 0 0 16px;
+            color: #17324d;
+        }
+
+        .tested-badge {
+            display: inline-block;
+            background: #e6f5eb;
+            color: #187443;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .demo-link,
+        .order-button {
+            display: block;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .demo-link {
+            background: #edf5fa;
+            color: #17628b;
+        }
+
+        .order-button {
+            background: #087b4b;
+            color: white;
+        }
+
+        .demo-unavailable {
+            display: block;
+            color: #7b8791;
+            font-size: 12px;
+            margin: 15px 0 5px;
+        }
+
+        .selection-header {
+            text-align: center;
+            padding: 45px 20px 10px;
+        }
+
+        .selection-header h1 {
+            color: #17324d;
+        }
+
+        .selection-header p {
+            color: #667481;
+        }
+
+        @media (max-width: 600px) {
+            .microscope-grid {
+                grid-template-columns: 1fr;
+                padding: 10px 15px 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="selection-header">
+    <h1>Find Your Microscope</h1>
+    <p>Select your microscope model to explore PhoneScope compatibility.</p>
+</header>
+
+<section class="microscope-selection">
+
+    <div class="microscope-search">
+        <span class="search-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="7.2"></circle>
+                <path d="M16.2 16.2L21 21"></path>
+            </svg>
+        </span>
+
+        <input
+            type="text"
+            id="microscopeSearch"
+            placeholder="Search microscope brand or model..."
+            oninput="searchMicroscopes()">
+    </div>
+
+    <div class="microscope-grid"></div>
+
+</section>
+
+<script>
+
+const microscopes = [
+
+    // OLYMPUS
+    {
+        name: "Olympus CX21i",
+        video: "https://youtube.com/shorts/JNILjT9RZaU"
+    },
+    {
+        name: "Olympus CX22"
+    },
+    {
+        name: "Olympus CX23",
+        video: "https://youtube.com/shorts/PHLkQvm1GbU"
+    },
+    {
+        name: "Olympus CX31",
+        video: "https://youtube.com/shorts/NU2ieqqqqHA"
+    },
+   {
+    name: "Olympus CX33",
+    video: "https://youtube.com/shorts/jy5Kj1L6MmQ"
+},
+    {
+        name: "Olympus CX41"
+    },
+    {
+        name: "Olympus CH20i",
+        video: "https://youtube.com/shorts/emEYMrFiIys"
+    },
+
+    // MAGNUS
+    {
+        name: "Magnus MX21i",
+        video: "https://youtube.com/shorts/6JQxYkwjoxk"
+    },
+    {
+        name: "Magnus MX21i PRO",
+        video: "https://youtube.com/shorts/S5cyCP3guv4"
+    },
+    {
+        name: "Magnus MX35ipro",
+        video: "https://youtube.com/shorts/R5wtiIjEZwI"
+    },
+    {
+        name: "Magnus MLX-B",
+        video: "https://youtube.com/shorts/1DA0bPzGT4E"
+    },
+    {
+    name: "Magnus MLXi Plus - 3.2 cm",
+    video: "https://youtube.com/shorts/aojclpQrPFA"
+},
+{
+    name: "Magnus MLXi Plus - 4.1 cm",
+    video: "https://youtube.com/shorts/SNOxOqJR0YQ"
+},
+
+    // LABOMED
+    {
+        name: "Labomed Optix",
+        video: "https://youtu.be/glbrIpm3CiI"
+    },
+    {
+        name: "Labomed CXL",
+        video: "https://youtube.com/shorts/d0ckgki2vH4"
+    },
+    {
+        name: "Labomed Vision 2000",
+        video: "https://youtube.com/shorts/CNAUiPVh9G0"
+    },
+    {
+        name: "Labomed LX200",
+        video: "https://youtube.com/shorts/p91rw1qgWyM"
+    },
+    {
+        name: "Labomed LX300",
+        video: "https://youtube.com/shorts/XqXpF9V0cNI"
+    },
+    {
+        name: "Labomed LX400",
+        video: "https://youtube.com/shorts/MAHfAq8vgM4"
+    },
+    {
+        name: "Labomed LX500",
+        video: "https://youtube.com/shorts/wVLcoG3bkUo"
+    },
+
+    // PRIMOSTAR
+    {
+        name: "Primostar 1",
+        video: "https://youtube.com/shorts/3qadYD17BYU"
+    },
+    {
+        name: "Primostar 3",
+        video: "https://youtube.com/shorts/lSePl7GRhvg"
+    },
+    {
+        name: "Primostar Axio Lab1",
+        video: "https://youtube.com/shorts/ibB3z5ta41k"
+    },
+
+    // NIKON
+    {
+        name: "Nikon E100",
+        video: "https://youtube.com/shorts/jqytH4fRZg0"
+    },
+    {
+        name: "Nikon E200",
+        video: "https://youtu.be/J15lytWjYcU"
+    },
+    {
+        name: "Nikon Eclipse C1",
+        video: "https://youtube.com/shorts/j3JyTXwxSnc"
+    },
+    {
+        name: "Nikon Eclipse E1",
+        video: "https://youtube.com/shorts/KOdQ4EjHu1Q"
+    },
+    {
+        name: "Nikon Eclipse Si"
+    },
+    {
+        name: "Nikon Eclipse TS1"
+    },
+
+    // MOTIC
+    {
+        name: "Motic BA210",
+        video: "https://youtube.com/shorts/fJaUnWgjAOo"
+    },
+    {
+        name: "Motic BA401"
+    },
+
+    // LEICA
+    {
+        name: "Leica DM750",
+        video: "https://youtu.be/s6zeKze99Lg"
+    },
+
+    // MICRON OPTIK
+    {
+        name: "Micron Optik",
+        video: "https://youtu.be/XyKdqMn_O7Y"
+    }
+];
+
+
+const grid = document.querySelector(".microscope-grid");
+
+function createMicroscopeCards() {
+
+    grid.innerHTML = microscopes.map(model => {
+
+        const message = encodeURIComponent(
+            "Hello, I am interested in PhoneScope for my microscope: " + model.name
+        );
+
+        const whatsappLink =
+            "https://wa.me/918369697677?text=" + message;
+
+        const demoButton = model.video
+            ? `<a href="${model.video}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="demo-link">
+                   ▶ Watch Demonstration
+               </a>`
+            : `<span class="demo-unavailable">
+                   Demonstration video coming soon
+               </span>`;
+
+        return `
+            <div class="microscope-card">
+                <h2>${model.name}</h2>
+
+                <span class="tested-badge">
+                    ✓ Personally Tested
+                </span>
+
+                ${demoButton}
+
+                <a href="${whatsappLink}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="order-button">
+                   Order on WhatsApp
+                </a>
+            </div>
+        `;
+
+    }).join("");
+}
+
+
+function searchMicroscopes() {
+
+    const input = document.getElementById("microscopeSearch");
+    const filter = input.value.toLowerCase();
+
+    const cards = document.querySelectorAll(".microscope-card");
+
+    cards.forEach(card => {
+
+        const text = card.textContent.toLowerCase();
+
+        card.style.display = text.includes(filter) ? "" : "none";
+
+    });
+}
+
+
+createMicroscopeCards();
+
+</script>
+
+</body>
+</html>

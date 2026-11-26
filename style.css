@@ -1939,3 +1939,163 @@ padding:10px 15px;
 }
 
 }
+
+/* PhoneScope Microscope Selection Page */
+
+.selection-header {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+.selection-header h1 {
+    color: #123b66;
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.selection-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+.microscope-selection {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.microscope-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.microscope-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.microscope-card h2 {
+    color: #173f68;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.tested-badge {
+    display: inline-block;
+    background: #e4f7e9;
+    color: #16813b;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.demo-link,
+.order-button {
+    display: block;
+    padding: 11px;
+    margin-top: 12px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.demo-link {
+    color: #1769aa;
+    background: #eef6ff;
+}
+
+.order-button {
+    color: white;
+    background: #087c49;
+}
+
+@media (max-width: 600px) {
+    .selection-header h1 {
+        font-size: 29px;
+    }
+}
+
+/* Modern microscope search bar */
+.microscope-search {
+    max-width: 550px;
+    width: 90%;
+    margin: 30px auto 35px;
+    position: relative;
+}
+
+.microscope-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 20px 16px 52px;
+    border: 1px solid #dce3ed;
+    border-radius: 14px;
+    background: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    color: #243b53;
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: all 0.25s ease;
+}
+
+.microscope-search input:focus {
+    border-color: #16845b;
+    box-shadow: 0 0 0 4px rgba(22, 132, 91, 0.10);
+}
+
+.microscope-search input::placeholder {
+    color: #929eaa;
+}
+
+.search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 21px;
+    height: 21px;
+    pointer-events: none;
+}
+
+.search-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #16845b;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+/* Hide individual microscope model names */
+#microscopeName,
+.tested-grid,
+.tested-microscopes h3 {
+    display: none !important;
+}
+
+/* Make Find Your Microscope button more prominent */
+.compatibility-btn,
+a[href="select-microscope.html"] {
+    font-size: 19px !important;
+    padding: 18px 32px !important;
+    font-weight: 700 !important;
+}
+
+/* Make Don't see your microscope section smaller */
+.compatibility-box h3 {
+    font-size: 20px !important;
+}
+
+.compatibility-box p {
+    font-size: 14px !important;
+}
+
+.compatibility-box .compatibility-btn {
+    font-size: 15px !important;
+    padding: 12px 24px !important;
+}
